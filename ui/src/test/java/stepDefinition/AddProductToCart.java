@@ -9,6 +9,7 @@ import io.cucumber.java.en.Then;
 import lombok.RequiredArgsConstructor;
 import org.example.pages.CartPage;
 import org.example.pages.HomePage;
+import org.example.pages.LoginPage;
 
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
@@ -18,44 +19,37 @@ public class AddProductToCart {
 
 
     private final PlaywrightPageProvider pageProvider;
+    private final LoginPage loginPage;
     private final HomePage homePage;
+    private final CartPage cartPage;
 
-    @Given("user is logged in")
-    public void userIsLoggedIn() {
+    @Given("the user is logged in")
+    public void theUserIsLoggedIn() {
         Page page = pageProvider.getPage();
 
-        page.navigate("https://www.saucedemo.com/");
-
-        page.fill("[data-test='username']", "standard_user");
-        page.fill("[data-test='password']", "secret_sauce");
-        page.click("[data-test='login-button']");
-
-        assertThat(page).hasURL("https://www.saucedemo.com/inventory.html");
+        page.navigate(loginPage.baseUrl);
+        page.getByTestId(loginPage.usernameField).fill(loginPage.username);
+        page.getByTestId(loginPage.passwordField).fill(loginPage.password);
+        page.getByTestId(loginPage.loginButton).click();
+        assertThat(page).hasURL(homePage.homepageUrl);
 
     }
 
-    @When("user navigates to the Home page")
-    public void userNavigatesToTheHomePage() {
-        pageProvider.getPage().navigate("https://www.saucedemo.com/inventory.html");
-        System.out.println("Navigating to Home page");
+    @When("the user navigates to the Home page")
+    public void theUserNavigatesToTheHomePage() {
+        pageProvider.getPage().navigate(homePage.homepageUrl);
 
     }
 
-
-    @And("user clicks the Add to cart button for the Sauce Labs Fleece Jacket product")
-    public void userClicksAddToCart() {
-        pageProvider.getPage()
-                .locator("[data-test='add-to-cart-sauce-labs-fleece-jacket']")
-                .click();
+    @And("the user clicks the Add to cart button for the Sauce Labs Fleece Jacket product")
+    public void theUserClicksAddToCart() {
+        pageProvider.getPage().getByTestId(cartPage.addToCartButton).click();
     }
 
-    @Then("user should see a red notification number on the cart icon")
-    public void userShouldSeeNotification() {
-        assertThat(pageProvider.getPage()
-                .locator(".shopping_cart_badge"))
+    @Then("the user should see a red notification number on the cart icon")
+    public void theUserShouldSeeNotification() {
+        assertThat(pageProvider.getPage().getByTestId(cartPage.cartIcon))
                 .isVisible();
 
     }
-
-
 }

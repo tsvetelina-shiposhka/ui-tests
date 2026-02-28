@@ -8,52 +8,41 @@ import io.cucumber.java.en.When;
 import lombok.RequiredArgsConstructor;
 import org.example.pages.HomePage;
 import org.example.pages.LoginPage;
-import org.springframework.beans.factory.annotation.Value;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 @RequiredArgsConstructor
 public class LoginSteps {
 
-    @Value("${ui.base.url}")
-    private String baseUrl;
-
-    @Value("${ui.username}")
-    private String username;
-
-    @Value("${ui.password}")
-    private String password;
-
     private final PlaywrightPageProvider pageProvider;
     private final LoginPage loginPage;
     private final HomePage homePage;
 
-    @Given("user navigates to the Login page")
-    public void userNavigatesToTheLoginPage() {
-        pageProvider.getPage().navigate(baseUrl);
-        System.out.println("Step 0: user navigates to the Login page");
+    @Given("the user navigates to the Login page")
+    public void theUserNavigatesToTheLoginPage() {
+        pageProvider.getPage().navigate(loginPage.baseUrl);
     }
 
-    @When("user enters valid username")
-    public void userEntersValidUsername() {
-        pageProvider.getPage().locator(loginPage.usernameField).fill(username);
-        System.out.println("Step 2: user enters valid username");
+    @When("the user enters valid username")
+    public void theUserEntersValidUsername() {
+        pageProvider.getPage().getByTestId(loginPage.usernameField).fill(loginPage.username);
     }
 
-    @And("user enters valid password")
-    public void userEntersValidPassword() {
-        pageProvider.getPage().getByTestId(loginPage.passwordField).fill(password);
-        System.out.println("Step 3: user enters valid password");
+    @And("the user enters valid password")
+    public void theUserEntersValidPassword() {
+        pageProvider.getPage().getByTestId(loginPage.passwordField).fill(loginPage.password);
+
     }
-@And("user clicks on the login button")
-    public void userClicksOnTheLoginButton() {
+
+    @And("the user clicks on the login button")
+    public void theUserClicksOnTheLoginButton() {
         pageProvider.getPage().getByTestId(loginPage.loginButton).click();
-        System.out.println("Step 4: user clicks on the login button");
+
     }
 
 
-    @Then("user should see page header value is {string}")
-    public void userShouldSeeHeaderValueIs(String headerValue) {
+    @Then("the user should see page header value is {string}")
+    public void theUserShouldSeeHeaderValueIs(String headerValue) {
         assertThat(pageProvider.getPage().getByTestId(homePage.header)).containsText(headerValue);
     }
 }

@@ -2,11 +2,11 @@
 Feature: Navigate to shopping cart
 
   Background:
-    Given user is logged in
-    And user added a product to the shopping cart
+    Given the user is logged in
+    And the user added a product to the shopping cart
 
-  Scenario: navigate to shopping cart
-    When user navigates to shopping cart page
-    And user sees selected product
-    And user clicks the Checkout button
-    Then user should redirect to checkout step one page
+  Scenario: User navigates to shopping cart
+    When the user navigates to shopping cart page
+    And the user sees selected product
+    And the user clicks the Checkout button
+    Then the user should redirect to checkout step one page

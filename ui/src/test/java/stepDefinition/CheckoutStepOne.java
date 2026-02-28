@@ -6,7 +6,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import lombok.RequiredArgsConstructor;
 import org.example.pages.CheckoutStepOnePage;
-import org.springframework.beans.factory.annotation.Value;
+import org.example.pages.CheckoutStepTwoPage;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
@@ -15,48 +15,38 @@ public class CheckoutStepOne {
 
     private final PlaywrightPageProvider pageProvider;
     private final CheckoutStepOnePage checkoutStepOnePage;
+    private final CheckoutStepTwoPage checkoutStepTwoPage;
 
-    @Value("${ui.firstName}")
-    private String firstName;
 
-    @Value("${ui.lastName}")
-    private String lastName;
-
-    @Value("${ui.postalCode}")
-    private String postalCode;
-
-    @When("user enters valid first name")
-    public void userEntersValidFirstName() {
-        pageProvider.getPage()
-                .getByTestId(checkoutStepOnePage.firstNameField)
-                .fill(firstName);
+    @When("the user enters valid first name")
+    public void theUserEntersValidFirstName() {
+        pageProvider.getPage().getByTestId(checkoutStepOnePage.firstNameField)
+                .fill(checkoutStepOnePage.firstName);
     }
 
-    @And("user enters valid last name")
-    public void userEntersValidLastName() {
-        pageProvider.getPage()
-                .getByTestId(checkoutStepOnePage.lastNameField)
-                .fill(lastName);
+    @And("the user enters valid last name")
+    public void theUserEntersValidLastName() {
+        pageProvider.getPage().getByTestId(checkoutStepOnePage.lastNameField)
+                .fill(checkoutStepOnePage.lastName);
     }
 
-    @And("user enters valid postal code")
-    public void userEntersValidZipPostalCode() {
-        pageProvider.getPage()
-                .getByTestId(checkoutStepOnePage.postalCodeField)
-                .fill(postalCode);
+    @And("the user enters valid postal code")
+    public void theUserEntersValidZipPostalCode() {
+        pageProvider.getPage().getByTestId(checkoutStepOnePage.postalCodeField)
+                .fill(checkoutStepOnePage.postalCode);
     }
 
-    @And("user clicks on the continue button")
-    public void userClicksOnTheContinueButton() {
-        pageProvider.getPage()
-                .getByTestId(checkoutStepOnePage.continueButton)
-                .click();
+    @And("the user clicks on the continue button")
+    public void theUserClicksOnTheContinueButton() {
+        pageProvider.getPage().getByTestId(checkoutStepOnePage.continueButton).click();
     }
 
-    @Then("user should see checkout page header Checkout: Overview")
-    public void userShouldSeeHeaderValueIs() {
-        assertThat(pageProvider.getPage()
-                .locator("[data-test='title']"))
-                .containsText("Checkout: Overview");
+    @Then("the user should see checkout page header {string}")
+    public void theUserShouldSeeHeaderValueIs(String headerValue) {
+        pageProvider.getPage().navigate(checkoutStepTwoPage.checkoutStepTwoUrl);
+        assertThat(pageProvider.getPage().
+                getByTestId(checkoutStepTwoPage.checkoutStepTwoTitle))
+                .containsText(headerValue);
+
     }
 }

@@ -2,10 +2,10 @@
 Feature: Login functionality
 
   Background:
-    Given user navigates to the Login page
+    Given the user navigates to the Login page
 
-  Scenario: user logs into Sauce labs
-    When user enters valid username
-    And user enters valid password
-    And user clicks on the login button
-    Then user should see page header value is 'Products'
+  Scenario: User logs into Sauce labs
+    When the user enters valid username
+    And the user enters valid password
+    And the user clicks on the login button
+    Then the user should see page header value is 'Products'

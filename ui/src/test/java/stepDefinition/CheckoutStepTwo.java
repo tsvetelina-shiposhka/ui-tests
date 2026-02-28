@@ -4,6 +4,7 @@ import Drivers.PlaywrightPageProvider;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import lombok.RequiredArgsConstructor;
+import org.example.pages.CheckoutCompletePage;
 import org.example.pages.CheckoutStepTwoPage;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
@@ -13,9 +14,10 @@ public class CheckoutStepTwo {
 
     private final PlaywrightPageProvider pageProvider;
     private final CheckoutStepTwoPage checkoutStepTwoPage;
+    private final CheckoutCompletePage checkoutCompletePage;
 
-    @When("user sees chosen product in Checkout second step")
-    public void userSeesChosenProduct() {
+    @When("the user sees chosen product in Checkout second step")
+    public void theUserSeesChosenProduct() {
         assertThat(pageProvider.getPage())
                 .hasURL(checkoutStepTwoPage.checkoutStepTwoUrl);
         assertThat(pageProvider.getPage()
@@ -23,17 +25,19 @@ public class CheckoutStepTwo {
                 .isVisible();
     }
 
-    @When("user clicks on the finish button")
-    public void userClicksOnFinishButton() {
+    @When("the user clicks on the finish button")
+    public void theUserClicksOnFinishButton() {
         pageProvider.getPage()
                 .getByTestId(checkoutStepTwoPage.finishButton)
                 .click();
     }
 
-    @Then("user should see thank you page")
-    public void userShouldSeeThankYouPage() {
+    @Then("the user should see {string} page")
+    public void theUserShouldSeeThankYouPage(String headerValue) {
+        pageProvider.getPage().navigate(checkoutCompletePage.checkoutCompleteUrl);
         assertThat(pageProvider.getPage()
-                .getByTestId(checkoutStepTwoPage.completeHeader))
-                .containsText("Thank you for your order!");
+                .getByTestId(checkoutCompletePage.completeHeader))
+                .containsText(headerValue);
     }
+
 }

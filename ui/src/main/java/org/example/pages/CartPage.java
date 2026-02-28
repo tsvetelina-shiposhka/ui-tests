@@ -5,9 +5,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class CartPage {
 
-    public String addToCartButton = "[data-test='add-to-cart-sauce-labs-fleece-jacket']";
-    public String cartIcon = "[data-test='shopping-cart-link']";
-    public String cartList = "[data-test='cart-list']";
-    public String checkoutButton = "[data-test='checkout']";
-    public String checkoutHeader = "[data-test='title']";
+    public String addToCartButton = "add-to-cart-sauce-labs-fleece-jacket";
+    public String cartIcon = "shopping-cart-link";
+    public String cartList = "cart-list";
+    public String checkoutButton = "checkout";
+    public String checkoutHeader = "title";
 }

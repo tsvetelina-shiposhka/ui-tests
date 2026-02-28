@@ -15,38 +15,29 @@ public class NavigateToCart {
     private final PlaywrightPageProvider pageProvider;
     private final CartPage cartPage;
 
-    @And("user added a product to the shopping cart")
-    public void userAddedAProductToTheShoppingCart() {
-        pageProvider.getPage()
-                .locator(cartPage.addToCartButton)
-                .click();
+    @And("the user added a product to the shopping cart")
+    public void theUserAddedAProductToTheShoppingCart() {
+        pageProvider.getPage().getByTestId(cartPage.addToCartButton).click();
     }
 
-    @When("user navigates to shopping cart page")
-    public void userNavigatesToShoppingCartPage() {
-        pageProvider.getPage()
-                .locator(cartPage.cartIcon)
-                .click();
+    @When("the user navigates to shopping cart page")
+    public void theUserNavigatesToShoppingCartPage() {
+        pageProvider.getPage().getByTestId(cartPage.cartIcon).click();
     }
 
-    @And("user sees selected product")
-    public void userSeesSelectedProduct() {
-        assertThat(pageProvider.getPage()
-                .locator(cartPage.cartList))
-                .isVisible();
+    @And("the user sees selected product")
+    public void theUserSeesSelectedProduct() {
+        assertThat(pageProvider.getPage().getByTestId(cartPage.cartList)).isVisible();
     }
 
-    @And("user clicks the Checkout button")
-    public void userClicksTheCheckoutButton() {
-        pageProvider.getPage()
-                .locator(cartPage.checkoutButton)
-                .click();
+    @And("the user clicks the Checkout button")
+    public void theUserClicksTheCheckoutButton() {
+        pageProvider.getPage().getByTestId(cartPage.checkoutButton).click();
     }
 
-    @Then("user should redirect to checkout step one page")
-    public void userShouldRedirectToCheckoutStepOnePage() {
-        assertThat(pageProvider.getPage()
-                .locator(cartPage.checkoutHeader))
+    @Then("the user should redirect to checkout step one page")
+    public void theUserShouldRedirectToCheckoutStepOnePage() {
+        assertThat(pageProvider.getPage().getByTestId(cartPage.checkoutHeader))
                 .containsText("Checkout: Your Information");
     }
 }
