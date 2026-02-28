@@ -4,6 +4,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class HomePage {
-    public final String Header = "title";
+    public final String header = "title";
 
 }

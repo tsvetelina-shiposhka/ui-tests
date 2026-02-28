@@ -36,24 +36,24 @@ public class LoginSteps {
 
     @When("user enters valid username")
     public void userEntersValidUsername() {
-        pageProvider.getPage().locator(loginPage.UsernameField).fill(username);
+        pageProvider.getPage().locator(loginPage.usernameField).fill(username);
         System.out.println("Step 2: user enters valid username");
     }
 
     @And("user enters valid password")
     public void userEntersValidPassword() {
-        pageProvider.getPage().getByTestId(loginPage.PasswordField).fill(password);
+        pageProvider.getPage().getByTestId(loginPage.passwordField).fill(password);
         System.out.println("Step 3: user enters valid password");
     }
 @And("user clicks on the login button")
     public void userClicksOnTheLoginButton() {
-        pageProvider.getPage().getByTestId(loginPage.LoginButton).click();
+        pageProvider.getPage().getByTestId(loginPage.loginButton).click();
         System.out.println("Step 4: user clicks on the login button");
     }
 
 
     @Then("user should see page header value is {string}")
     public void userShouldSeeHeaderValueIs(String headerValue) {
-        assertThat(pageProvider.getPage().getByTestId(homePage.Header)).containsText(headerValue);
+        assertThat(pageProvider.getPage().getByTestId(homePage.header)).containsText(headerValue);
     }
 }
