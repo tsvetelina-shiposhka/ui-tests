@@ -1,4 +1,4 @@
-package org.example;
+package org.config;
 
 import org.junit.platform.suite.api.ConfigurationParameter;
 import org.junit.platform.suite.api.IncludeEngines;
@@ -11,7 +11,7 @@ import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
 @Suite
 @IncludeEngines("cucumber")
 @SelectClasspathResource("resources")
-@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "stepDefinition, hooks, org.example")
+@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "stepdefinition, hooks, org.config")
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty, html:target/cucumber-reports/cucumber.html")
 public class RunCucumberTest {
 }

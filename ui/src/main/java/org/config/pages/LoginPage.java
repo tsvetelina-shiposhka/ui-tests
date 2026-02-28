@@ -1,4 +1,4 @@
-package org.example.pages;
+package org.config.pages;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;

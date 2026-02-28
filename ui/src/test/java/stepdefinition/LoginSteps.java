@@ -1,4 +1,4 @@
-package stepDefinition;
+package stepdefinition;
 
 import Drivers.PlaywrightPageProvider;
 import io.cucumber.java.en.Given;
@@ -6,8 +6,8 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import lombok.RequiredArgsConstructor;
-import org.example.pages.HomePage;
-import org.example.pages.LoginPage;
+import org.config.pages.HomePage;
+import org.config.pages.LoginPage;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 

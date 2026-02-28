@@ -1,4 +1,4 @@
-package org.example.pages;
+package org.config.pages;
 
 import org.springframework.stereotype.Component;
 

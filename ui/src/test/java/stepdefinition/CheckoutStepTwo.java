@@ -1,11 +1,11 @@
-package stepDefinition;
+package stepdefinition;
 
 import Drivers.PlaywrightPageProvider;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import lombok.RequiredArgsConstructor;
-import org.example.pages.CheckoutCompletePage;
-import org.example.pages.CheckoutStepTwoPage;
+import org.config.pages.CheckoutCompletePage;
+import org.config.pages.CheckoutStepTwoPage;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 

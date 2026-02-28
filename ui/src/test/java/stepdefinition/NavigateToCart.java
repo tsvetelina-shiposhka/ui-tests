@@ -1,11 +1,11 @@
-package stepDefinition;
+package stepdefinition;
 
 import Drivers.PlaywrightPageProvider;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import lombok.RequiredArgsConstructor;
-import org.example.pages.CartPage;
+import org.config.pages.CartPage;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
